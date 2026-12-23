@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">MUSE AI</string>
+    <string name="wake_word">Hey Muse</string>
+    <string name="accessibility_service_label">MUSE AI Screen Assistant</string>
+    <string name="accessibility_service_description">Allows MUSE AI to read visible text on screen, explain app interfaces, fill forms, and help navigate apps when you explicitly ask.</string>
+    <string name="notification_listener_label">MUSE AI Notification Reader</string>
+    <string name="fg_channel_name">MUSE AI Voice Listener</string>
+    <string name="fg_channel_desc">Persistent privacy indicator while Hey Muse wake-word detection is active.</string>
+</resources>
