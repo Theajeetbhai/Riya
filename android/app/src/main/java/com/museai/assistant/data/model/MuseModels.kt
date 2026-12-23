@@ -21,7 +21,7 @@ data class ChatMessage(
 
 @Serializable
 data class MuseSettings(
-    val backendUrl: String = "http://127.0.0.1:8787",
+    val backendUrl: String = "https://muse-ai-backend-l67q.onrender.com",
     val clientToken: String = "",
     val preferredLanguage: String = "auto", // auto | hi-IN | en-IN | en-US
     val wakeWordEnabled: Boolean = false,

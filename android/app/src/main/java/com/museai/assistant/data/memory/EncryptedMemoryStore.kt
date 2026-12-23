@@ -34,8 +34,14 @@ class EncryptedMemoryStore(context: Context) {
 
     fun loadSettings(): MuseSettings {
         val raw = prefs.getString(KEY_SETTINGS, null) ?: return MuseSettings()
-        return runCatching { json.decodeFromString<MuseSettings>(raw) }
+        val settings = runCatching { json.decodeFromString<MuseSettings>(raw) }
             .getOrDefault(MuseSettings())
+        // Purana local default saved ho to live backend par le jao (upgrade correction)
+        return if (settings.backendUrl.trimEnd('/') == OLD_LOCAL_BACKEND_URL) {
+            settings.copy(backendUrl = MuseSettings().backendUrl)
+        } else {
+            settings
+        }
     }
 
     fun saveSettings(settings: MuseSettings) {
@@ -81,5 +87,6 @@ class EncryptedMemoryStore(context: Context) {
         private const val KEY_HISTORY = "history_json"
         private const val KEY_SESSION_ID = "session_id"
         private const val MAX_STORED_MESSAGES = 80
+        private const val OLD_LOCAL_BACKEND_URL = "http://127.0.0.1:8787"
     }
 }
