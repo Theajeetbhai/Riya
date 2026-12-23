@@ -1,0 +1,42 @@
+name: Build MUSE AI Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/**"
+      - "web/**"
+      - ".github/workflows/build-windows-exe.yml"
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "pnpm"
+          cache-dependency-path: desktop/pnpm-lock.yaml
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Build Windows NSIS EXE Installer
+        working-directory: desktop
+        run: pnpm dist:win
+
+      - name: Upload Windows EXE Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: MUSE-AI-Windows-EXE
+          path: desktop/dist/*.exe
