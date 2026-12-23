@@ -1,0 +1,540 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5129 >>
+stream
+q
+0.050 0.070 0.140 rg
+0 744 595 98 re f
+Q
+q
+0.000 0.850 1.000 rg
+0 740 595 4 re f
+Q
+BT
+/F2 19 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 36 800 Tm
+(MUSE AI  |  COMPLETE PROJECT SETUP GUIDE) Tj
+ET
+BT
+/F1 11 Tf
+0.740 0.850 0.990 rg
+1 0 0 1 36 776 Tm
+(Android APK  +  Gemini Backend  +  Web App  +  Windows Desktop EXE) Tj
+ET
+BT
+/F1 9.2 Tf
+0.520 0.720 0.920 rg
+1 0 0 1 36 756 Tm
+(Active Model: gemini-3.5-flash-lite   |   Security: Zero API Keys in Client Apps) Tj
+ET
+q
+0.950 0.970 1.000 rg
+0.480 0.360 1.000 RG
+1.1 w
+36 616 523 106 re B
+Q
+BT
+/F2 11.5 Tf
+0.240 0.160 0.620 rg
+1 0 0 1 50 702 Tm
+(PROJECT CONTENTS \(MUSE-AI-Full-Project.zip\)) Tj
+ET
+BT
+/F3 8.6 Tf
+0.120 0.160 0.260 rg
+1 0 0 1 50 682 Tm
+(backend/   - Node.js streaming proxy \(Gemini API + Weather + Search + Calculator + Fallback\)) Tj
+ET
+BT
+/F3 8.6 Tf
+0.120 0.160 0.260 rg
+1 0 0 1 50 668 Tm
+(android/   - Kotlin + Jetpack Compose app \(Orb UI, STT/TTS, WakeWord, Accessibility, Encrypted DB\)) Tj
+ET
+BT
+/F3 8.6 Tf
+0.120 0.160 0.260 rg
+1 0 0 1 50 654 Tm
+(web/       - Browser Voice Assistant \(Animated Orb, Live Waveform, Mic + TTS, Dark/Light\)) Tj
+ET
+BT
+/F3 8.6 Tf
+0.120 0.160 0.260 rg
+1 0 0 1 50 640 Tm
+(desktop/   - Electron Desktop App \(Ctrl+Shift+Space hotkey, Tray, NSIS Windows EXE config\)) Tj
+ET
+BT
+/F3 8.6 Tf
+0.120 0.160 0.260 rg
+1 0 0 1 50 626 Tm
+(.github/   - GitHub Actions workflow to build Windows .exe automatically in the cloud) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 404 523 196 re B
+Q
+BT
+/F2 12 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 580 Tm
+(1. BACKEND SETUP \(Gemini API - Required for All Apps\)) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 560 Tm
+(- Free Gemini API Key banayein: https://aistudio.google.com/apikey) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 546 Tm
+(- Note: Nayi Google keys 'AQ.A...' ya 'AIza...' dono format me valid hain.) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 532 Tm
+(- 'backend/.env.example' ko copy karke 'backend/.env' banayein aur set karein:) Tj
+ET
+q
+0.080 0.100 0.180 rg
+50 456 495 64 re f
+Q
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 505 Tm
+(PORT=8787) Tj
+ET
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 492 Tm
+(AI_PROVIDER=gemini) Tj
+ET
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 479 Tm
+(GEMINI_API_KEY=YOUR_KEY_HERE) Tj
+ET
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 466 Tm
+(GEMINI_MODEL=gemini-3.5-flash-lite) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 439 Tm
+(- Start server:   cd backend  &&  pnpm start) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 425.8 Tm
+(- Run tests:      cd backend  &&  pnpm test   \(5/5 pass\)) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 412.6 Tm
+(- Health check:   http://127.0.0.1:8787/health  ->  apiKeyConfigured: true) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 184 523 204 re B
+Q
+BT
+/F2 12 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 368 Tm
+(2. ANDROID APK SETUP & PERMISSIONS) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 348 Tm
+(- Clean Debug APK: 'MuseAI-debug.apk' \(SEND_SMS & CALL_PHONE hataye gaye hain\).) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 333.5 Tm
+(- Chrome se local hub http://127.0.0.1:8788/ kholkar APK ya ZIP download karein.) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 319.0 Tm
+(- Agar Play Protect warning aaye: 'More details -> Install anyway' \(sideloaded debug APK\).) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 304.5 Tm
+(- App open karke Settings -> Backend Proxy URL me daalein:) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 290.0 Tm
+(    Same phone \(Termux\):    http://127.0.0.1:8787) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 275.5 Tm
+(    Cloud \(Render/Railway\): https://your-app.onrender.com) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 261.0 Tm
+(- Permissions screen me apni zaroorat ke hisaab se enable karein:) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 246.5 Tm
+(    Microphone \(Voice/Hey Muse\), Notifications, Overlay \(Floating Orb\), Accessibility.) Tj
+ET
+BT
+/F1 9.7 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 232.0 Tm
+(- Android Studio se rebuild: 'android/' open karein -> JDK 17 -> Run 'app'.) Tj
+ET
+q
+0.950 0.980 0.970 rg
+0.120 0.720 0.520 RG
+1 w
+36 52 523 116 re B
+Q
+BT
+/F2 11.5 Tf
+0.040 0.420 0.280 rg
+1 0 0 1 50 148 Tm
+(3. PERMANENT 24x7 CLOUD HOSTING \(Bina Termux Chalane ke Liye\)) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 128 Tm
+(1. 'backend/' folder ko GitHub repo par push karein \(.env KABHI upload na karein\).) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 113.5 Tm
+(2. Render.com ya Railway.app par New Web Service -> Root Directory: backend) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 99.0 Tm
+(3. Start Command: node src/server.mjs) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 84.5 Tm
+(4. Env Vars me AI_PROVIDER=gemini, GEMINI_API_KEY, GEMINI_MODEL=gemini-3.5-flash-lite add karein.) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 70.0 Tm
+(5. Mile hue HTTPS URL ko Android App, Web App aur Desktop App ki Settings me paste karein.) Tj
+ET
+BT
+/F1 9 Tf
+0.450 0.500 0.600 rg
+1 0 0 1 36 24 Tm
+(MUSE AI Complete Setup Guide  |  Page 1 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4475 >>
+stream
+q
+0.050 0.070 0.140 rg
+0 780 595 62 re f
+Q
+q
+0.480 0.360 1.000 rg
+0 776 595 4 re f
+Q
+BT
+/F2 15 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 36 804 Tm
+(MUSE AI  |  WEB APP, WINDOWS EXE & SECURITY GUIDE) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 578 523 178 re B
+Q
+BT
+/F2 12 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 736 Tm
+(4. WEB ASSISTANT \(Phone & Computer Browser\)) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 716 Tm
+(- File: 'web/index.html' \(Koi extra build step zaroori nahi hai\).) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 701 Tm
+(- Live URL \(jab local hub chal raha ho\):  http://127.0.0.1:8788/web) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 686 Tm
+(- Features: Animated glowing Orb, live waveform, Hindi/Hinglish SpeechRecognition mic,) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 671 Tm
+(  female SpeechSynthesis voice output, Dark/Light theme, quick prompts, Settings.) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 656 Tm
+(- Tip: Computer par seedhe 'web/index.html' double-click karke bhi khol sakte hain) Tj
+ET
+BT
+/F1 9.8 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 641 Tm
+(  aur Settings me apna Backend URL \(e.g. Render HTTPS URL\) set kar sakte hain.) Tj
+ET
+q
+0.080 0.100 0.180 rg
+50 598 495 34 re f
+Q
+BT
+/F3 9.2 Tf
+0.620 0.950 0.820 rg
+1 0 0 1 60 611 Tm
+(Local Hub: http://127.0.0.1:8788/   |   Web UI: http://127.0.0.1:8788/web) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 336 523 224 re B
+Q
+BT
+/F2 12 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 540 Tm
+(5. WINDOWS DESKTOP APP \(.EXE INSTALLER\)) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 520 Tm
+(Features: Electron wrapper, System Tray icon, Always-On-Top pin, Global hotkey) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 505.5 Tm
+('Ctrl + Shift + Space' \(Mac par Cmd + Shift + Space\) se kahin se bhi Muse open/hide.) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 491.0 Tm
+() Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 476.5 Tm
+(Option A - GitHub Actions \(Bina Windows PC ke Cloud me EXE Banayein\):) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 462.0 Tm
+(  1. Is pure project ZIP ko GitHub repository me push karein.) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 447.5 Tm
+(  2. Workflow '.github/workflows/build-windows-exe.yml' automatic Windows EXE banayega.) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 433.0 Tm
+(  3. GitHub Actions tab -> 'MUSE-AI-Windows-EXE' artifact download karein \(.exe installer\).) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 418.5 Tm
+() Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 404.0 Tm
+(Option B - Windows Laptop/PC par Khud EXE Banayein:) Tj
+ET
+q
+0.080 0.100 0.180 rg
+50 354 495 42 re f
+Q
+BT
+/F3 9.0 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 380 Tm
+(cd desktop) Tj
+ET
+BT
+/F3 9.0 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 366.5 Tm
+(pnpm install  &&  pnpm dist:win   # Output: desktop/dist/MUSE AI Setup 1.0.0.exe) Tj
+ET
+q
+0.960 0.970 1.000 rg
+0.000 0.650 0.850 RG
+1 w
+36 178 523 140 re B
+Q
+BT
+/F2 11.5 Tf
+0.040 0.280 0.440 rg
+1 0 0 1 50 298 Tm
+(6. USEFUL COMMANDS & TROUBLESHOOTING) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 278 Tm
+(- 404 Model Error: Ensure GEMINI_MODEL=gemini-3.5-flash-lite in backend/.env) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 263 Tm
+(- Backend Not Connecting: Verify 'http://127.0.0.1:8787/health' returns status: ok) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 248 Tm
+(- APK Install Warning: Debug builds require 'Install unknown apps' enabled for Chrome.) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 233 Tm
+(- Voice Mic in Web: Works best in Chrome / Edge \(allow Microphone permission\).) Tj
+ET
+BT
+/F1 9.6 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 218 Tm
+(- Android Build Locally: cd android && ./gradlew assembleDebug --no-daemon) Tj
+ET
+q
+1.000 0.960 0.950 rg
+0.900 0.350 0.280 RG
+1 w
+36 62 523 98 re B
+Q
+BT
+/F2 11 Tf
+0.680 0.180 0.100 rg
+1 0 0 1 50 140 Tm
+(SECURITY CHECKLIST) Tj
+ET
+BT
+/F1 9.6 Tf
+0.260 0.150 0.150 rg
+1 0 0 1 50 122 Tm
+(- MUSE-AI-Full-Project.zip ke andar .env file SHAMIL NAHI hai \(aapki key safe hai\).) Tj
+ET
+BT
+/F1 9.6 Tf
+0.260 0.150 0.150 rg
+1 0 0 1 50 107.5 Tm
+(- Apni Gemini API Key kabhi email, WhatsApp ya public GitHub par share na karein.) Tj
+ET
+BT
+/F1 9.6 Tf
+0.260 0.150 0.150 rg
+1 0 0 1 50 93.0 Tm
+(- Production hosting par HTTPS aur MUSE_CLIENT_TOKEN zaroor enable karein.) Tj
+ET
+BT
+/F1 9 Tf
+0.450 0.500 0.600 rg
+1 0 0 1 36 24 Tm
+(MUSE AI Complete Setup Guide  |  Page 2 of 2) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000421 00000 n 
+0000000567 00000 n 
+0000005748 00000 n 
+0000005894 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+10421
+%%EOF

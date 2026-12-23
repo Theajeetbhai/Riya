@@ -1,0 +1,526 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4389 >>
+stream
+q
+0.060 0.080 0.150 rg
+0 742 595 100 re f
+Q
+q
+0.000 0.840 1.000 rg
+0 738 595 4 re f
+Q
+BT
+/F2 20 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 36 800 Tm
+(MUSE AI  |  GEMINI API SETUP GUIDE) Tj
+ET
+BT
+/F1 11 Tf
+0.720 0.840 0.980 rg
+1 0 0 1 36 774 Tm
+(Manual Guide: Backend me Gemini API Key Kaise Set Karein \(Phone + Cloud\)) Tj
+ET
+BT
+/F1 9.5 Tf
+0.550 0.720 0.900 rg
+1 0 0 1 36 755 Tm
+(Provider: Google Gemini \(gemini-2.5-flash\)   |   Security: Zero Keys in Android APK) Tj
+ET
+q
+0.940 0.960 1.000 rg
+0.480 0.360 1.000 RG
+1.2 w
+36 636 523 84 re B
+Q
+BT
+/F2 11.5 Tf
+0.250 0.180 0.650 rg
+1 0 0 1 50 700 Tm
+(ZARURI BAAT \(Important Architecture Note\)) Tj
+ET
+BT
+/F1 10 Tf
+0.150 0.180 0.280 rg
+1 0 0 1 50 682 Tm
+(1. Muse AI Android APK ke andar koi API key nahi dali jati \(taaki koi APK decompile karke) Tj
+ET
+BT
+/F1 10 Tf
+0.150 0.180 0.280 rg
+1 0 0 1 50 668 Tm
+(   aapki key na chura sake\). Key hamesha Backend Server \(.env ya Cloud Env Vars\) me rehti hai.) Tj
+ET
+BT
+/F1 10 Tf
+0.150 0.180 0.280 rg
+1 0 0 1 50 654 Tm
+(2. Backend pehle se Gemini ke liye configured hai. Aapko sirf apni free Gemini API key paste karni hai.) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 514 523 104 re B
+Q
+BT
+/F2 12 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 598 Tm
+(STEP 1: Free Gemini API Key Banayein) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 578 Tm
+(- Apne phone ke browser me open karein:  https://aistudio.google.com/apikey) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 563 Tm
+(- Google account se Sign In karein aur 'Create API Key' button par tap karein.) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 548 Tm
+(- Nayi key generate hote hi use Copy kar lein \(ye 'AIza...' se shuru hoti hai\).) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 533 Tm
+(- Kisi ke saath bhi apni API key share na karein.) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 212 523 284 re B
+Q
+BT
+/F2 12 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 476 Tm
+(STEP 2 \(Option A\): Phone / Termux me Manual .env File Edit Karein) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 456 Tm
+(Agar aap backend ko isi phone \(Termux\) par chalana chahte hain:) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 441 Tm
+(1. Backend .env file ko text editor ya Termux nano se kholein:) Tj
+ET
+q
+0.080 0.100 0.180 rg
+50 396 495 36 re f
+Q
+BT
+/F3 8.3 Tf
+0.550 0.950 0.850 rg
+1 0 0 1 60 417 Tm
+(cd /data/user/0/ai.antigem/files/home/.gemini/antigravity-cli/scratch/muse-ai/backend) Tj
+ET
+BT
+/F3 9 Tf
+0.550 0.950 0.850 rg
+1 0 0 1 60 404 Tm
+(nano .env) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 378 Tm
+(2. File me GEMINI_API_KEY= ke aage apni copied key paste karein:) Tj
+ET
+q
+0.080 0.100 0.180 rg
+50 294 495 76 re f
+Q
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 354 Tm
+(PORT=8787) Tj
+ET
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 341 Tm
+(HOST=0.0.0.0) Tj
+ET
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 328 Tm
+(AI_PROVIDER=gemini) Tj
+ET
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 315 Tm
+(GEMINI_API_KEY=AIzaSy_YOUR_ACTUAL_KEY_HERE) Tj
+ET
+BT
+/F3 9.2 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 302 Tm
+(GEMINI_MODEL=gemini-2.5-flash) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 274 Tm
+(3. Nano me Save karne ke liye: Ctrl + O dabayein -> Enter -> Ctrl + X \(exit\).) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 259 Tm
+(4. Server start karne ke liye chalayein:  pnpm start) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 244 Tm
+(   Output dikhega: [MUSE AI Backend] Listening on http://0.0.0.0:8787) Tj
+ET
+q
+0.960 0.980 0.970 rg
+0.120 0.720 0.520 RG
+1 w
+36 48 523 146 re B
+Q
+BT
+/F2 11.5 Tf
+0.050 0.420 0.280 rg
+1 0 0 1 50 174 Tm
+(TIP: Bina Termux 24x7 Chalane ke Liye Kya Karein?) Tj
+ET
+BT
+/F1 10 Tf
+0.140 0.220 0.200 rg
+1 0 0 1 50 154 Tm
+(Agar aap Termux delete karna chahte hain ya chahte hain ki backend hamesha chalta rahe,) Tj
+ET
+BT
+/F1 10 Tf
+0.140 0.220 0.200 rg
+1 0 0 1 50 139.5 Tm
+(toh Page 2 par diye Option B \(Cloud Hosting - Render / Railway\) ka istemal karein.) Tj
+ET
+BT
+/F1 10 Tf
+0.140 0.220 0.200 rg
+1 0 0 1 50 125.0 Tm
+(Iske baad phone me Termux open rakhne ki zaroorat nahi padegi.) Tj
+ET
+BT
+/F1 10 Tf
+0.140 0.220 0.200 rg
+1 0 0 1 50 110.5 Tm
+() Tj
+ET
+BT
+/F1 10 Tf
+0.140 0.220 0.200 rg
+1 0 0 1 50 96.0 Tm
+(Test command \(backend folder me\):   pnpm test   ->  5/5 tests pass hone chahiye.) Tj
+ET
+BT
+/F1 9 Tf
+0.450 0.500 0.600 rg
+1 0 0 1 36 24 Tm
+(MUSE AI Documentation  |  Page 1 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4400 >>
+stream
+q
+0.060 0.080 0.150 rg
+0 780 595 62 re f
+Q
+q
+0.480 0.360 1.000 rg
+0 776 595 4 re f
+Q
+BT
+/F2 15 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 36 804 Tm
+(MUSE AI  |  CLOUD HOSTING, APP CONNECTION & CHECKLIST) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 540 523 218 re B
+Q
+BT
+/F2 12 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 738 Tm
+(STEP 2 \(Option B\): Permanent Cloud Hosting \(Render / Railway\)) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 718 Tm
+(1. Muse AI ke 'backend/' folder ko GitHub repository par push karein.) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 703 Tm
+(   \(Dhyan rahe: .env file GitHub par upload NA karein; .gitignore use block karta hai.\)) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 688 Tm
+(2. Phone browser me Render.com \(Free Web Service\) ya Railway.app kholein.) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 673 Tm
+(3. New Web Service -> GitHub repo select karein -> Root Directory: backend) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 658 Tm
+(   Start Command:  node src/server.mjs) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 643 Tm
+(4. Platform ke 'Environment Variables' section me yeh 3 values add karein:) Tj
+ET
+q
+0.080 0.100 0.180 rg
+50 566 495 56 re f
+Q
+BT
+/F3 9.5 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 606 Tm
+(AI_PROVIDER       = gemini) Tj
+ET
+BT
+/F3 9.5 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 592 Tm
+(GEMINI_API_KEY    = AIzaSy_YOUR_ACTUAL_KEY_HERE) Tj
+ET
+BT
+/F3 9.5 Tf
+0.920 0.960 1.000 rg
+1 0 0 1 60 578 Tm
+(GEMINI_MODEL      = gemini-2.5-flash) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 548 Tm
+(5. Deploy hone par aapko ek permanent HTTPS URL milega \(e.g. https://muse-ai.onrender.com\).) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 360 523 162 re B
+Q
+BT
+/F2 12 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 502 Tm
+(STEP 3: MUSE AI Android App ko Backend se Connect Karein) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 482 Tm
+(1. Phone me Muse AI app \(app-debug.apk\) install karke open karein.) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 467 Tm
+(2. Upar right corner me Settings icon \(gear\) par tap karein.) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 452 Tm
+(3. 'Backend Proxy URL' field me apna URL daalein:) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 437 Tm
+(   - Agar Termux usi phone par chal raha hai:   http://127.0.0.1:8787) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 422 Tm
+(   - Agar backend kisi aur PC/Wi-Fi par hai:    http://<LAN-IP>:8787) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 407 Tm
+(   - Agar Cloud \(Render/Railway\) par host hai:  https://your-service.onrender.com) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 392 Tm
+(4. Optional: Agar backend me MUSE_CLIENT_TOKEN set kiya hai toh wahi token yahan daalein.) Tj
+ET
+q
+0.950 0.970 1.000 rg
+0.000 0.650 0.850 RG
+1 w
+36 168 523 174 re B
+Q
+BT
+/F2 12 Tf
+0.040 0.260 0.420 rg
+1 0 0 1 50 322 Tm
+(STEP 4: Health Check & Verification) Tj
+ET
+BT
+/F1 10 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 302 Tm
+(Browser ya Termux me /health URL kholkar check karein:) Tj
+ET
+q
+0.080 0.100 0.180 rg
+50 214 495 78 re f
+Q
+BT
+/F3 9 Tf
+0.650 0.950 0.780 rg
+1 0 0 1 60 276 Tm
+(curl http://127.0.0.1:8787/health) Tj
+ET
+BT
+/F3 9 Tf
+0.650 0.950 0.780 rg
+1 0 0 1 60 262.5 Tm
+({) Tj
+ET
+BT
+/F3 9 Tf
+0.650 0.950 0.780 rg
+1 0 0 1 60 249.0 Tm
+(  "status": "ok",  "provider": "gemini",  "model": "gemini-2.5-flash",) Tj
+ET
+BT
+/F3 9 Tf
+0.650 0.950 0.780 rg
+1 0 0 1 60 235.5 Tm
+(  "apiKeyConfigured": true,  "geminiConfigured": true) Tj
+ET
+BT
+/F3 9 Tf
+0.650 0.950 0.780 rg
+1 0 0 1 60 222.0 Tm
+(}) Tj
+ET
+BT
+/F2 10 Tf
+0.050 0.420 0.280 rg
+1 0 0 1 50 186 Tm
+(Agar apiKeyConfigured: true dikhe, toh Gemini API sahi se connect ho chuka hai!) Tj
+ET
+q
+1.000 0.970 0.950 rg
+0.920 0.450 0.300 RG
+1 w
+36 54 523 98 re B
+Q
+BT
+/F2 11 Tf
+0.680 0.200 0.100 rg
+1 0 0 1 50 132 Tm
+(SECURITY CHECKLIST \(Dhyan Rakhein\)) Tj
+ET
+BT
+/F1 9.8 Tf
+0.250 0.160 0.160 rg
+1 0 0 1 50 114 Tm
+(- Production me hamesha HTTPS URL aur MUSE_CLIENT_TOKEN use karein.) Tj
+ET
+BT
+/F1 9.8 Tf
+0.250 0.160 0.160 rg
+1 0 0 1 50 99.5 Tm
+(- Kabhi bhi .env file ya API key screenshots public GitHub / WhatsApp par share na karein.) Tj
+ET
+BT
+/F1 9.8 Tf
+0.250 0.160 0.160 rg
+1 0 0 1 50 85.0 Tm
+(- Key leak hone par turant Google AI Studio me purani key revoke karke nayi key banayein.) Tj
+ET
+BT
+/F1 9 Tf
+0.450 0.500 0.600 rg
+1 0 0 1 36 24 Tm
+(MUSE AI Documentation  |  Page 2 of 2) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000421 00000 n 
+0000000567 00000 n 
+0000005008 00000 n 
+0000005154 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+9606
+%%EOF

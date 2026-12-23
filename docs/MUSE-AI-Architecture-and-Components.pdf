@@ -1,0 +1,540 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5947 >>
+stream
+q
+0.050 0.070 0.140 rg
+0 744 595 98 re f
+Q
+q
+0.480 0.360 1.000 rg
+0 740 595 4 re f
+Q
+BT
+/F2 17.5 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 36 800 Tm
+(MUSE AI  |  ARCHITECTURE, INTEGRATIONS & COMPONENTS) Tj
+ET
+BT
+/F1 10.8 Tf
+0.740 0.850 0.990 rg
+1 0 0 1 36 776 Tm
+(Kya-Kya Use Hota Hai: Tech Stack, APIs, Permissions & Security Map) Tj
+ET
+BT
+/F1 9.2 Tf
+0.520 0.720 0.920 rg
+1 0 0 1 36 756 Tm
+(Version: 1.1.0 \(Siri-Style Edge Glow Edition\)   |   All 4 Platforms Explained) Tj
+ET
+q
+0.950 0.970 1.000 rg
+0.000 0.650 0.850 RG
+1 w
+36 612 523 112 re B
+Q
+BT
+/F2 11.5 Tf
+0.040 0.280 0.440 rg
+1 0 0 1 50 704 Tm
+(DATA FLOW \(Kaise Kaam Karta Hai\)) Tj
+ET
+BT
+/F3 8.4 Tf
+0.120 0.180 0.300 rg
+1 0 0 1 50 686.0 Tm
+(User Voice \(Hindi/Hinglish/English\) -> Android SpeechRecognizer / Web Mic) Tj
+ET
+BT
+/F3 8.4 Tf
+0.120 0.180 0.300 rg
+1 0 0 1 50 673.8 Tm
+(   -> SSE Stream POST /v1/chat/stream -> Backend Proxy \(Node.js :8787\)) Tj
+ET
+BT
+/F3 8.4 Tf
+0.120 0.180 0.300 rg
+1 0 0 1 50 661.6 Tm
+(   -> Google Gemini API \(gemini-3.5-flash-lite\) + Tool Calling) Tj
+ET
+BT
+/F3 8.4 Tf
+0.120 0.180 0.300 rg
+1 0 0 1 50 649.4 Tm
+(   -> Server Tools \(Weather, Search, Math\)  OR  Device Action JSON) Tj
+ET
+BT
+/F3 8.4 Tf
+0.120 0.180 0.300 rg
+1 0 0 1 50 637.2 Tm
+(   -> Android ActionExecutor / Accessibility \(Confirmation for Sensitive Actions\)) Tj
+ET
+BT
+/F3 8.4 Tf
+0.120 0.180 0.300 rg
+1 0 0 1 50 625.0 Tm
+(   -> Streaming Female TTS Response + Siri-Style Full-Screen Edge Glow) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 400 523 196 re B
+Q
+BT
+/F2 11.5 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 576 Tm
+(1. ANDROID APP STACK \(Kotlin + Jetpack Compose, v1.1.0\)) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 556 Tm
+(- UI Layer: Jetpack Compose Material 3, Dark/Light themes, custom Canvas MuseOrb,) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 542 Tm
+(  live voice waveform bars, SiriEdgeGlowOverlay \(rotating sweep-gradient border\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 528 Tm
+(- App Icon: Custom adaptive vector gradient icon \(ic_muse_background + foreground\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 514 Tm
+(- Networking: OkHttp 4.12 + OkHttp-SSE streaming client \(no API key inside APK\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 500 Tm
+(- Serialization: Kotlinx Serialization JSON \(ChatStreamRequest, DeviceActionPayload\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 486 Tm
+(- Voice Input: Android SpeechRecognizer \(hi-IN / en-IN / en-US, partial results\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 472 Tm
+(- Voice Output: Android TextToSpeech \(female voice preference, instant barge-in stop\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 458 Tm
+(- Wake Word: WakeWordEngine \(AudioRecord 16kHz PCM + adaptive RMS/ZCR VAD gate,) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 444 Tm
+(  ready for Vosk / Porcupine offline Hey Muse keyword model plug-in\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 430 Tm
+(- Encrypted Storage: AndroidX Security Crypto \(EncryptedSharedPreferences AES256-GCM\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 416 Tm
+(- Default Backend URL: http://127.0.0.1:8787 \(direct phone local server support\).) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 210 523 174 re B
+Q
+BT
+/F2 11.5 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 364 Tm
+(2. BACKEND PROXY STACK \(Node.js v20+ Zero-Dependency Server\)) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 344.0 Tm
+(- Runtime: Pure Node.js ES Modules \(node:http, fetch, node:test - 5/5 tests passing\).) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 329.8 Tm
+(- AI Provider: Google Gemini API \(gemini-3.5-flash-lite\) via OpenAI-compatible SSE;) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 315.6 Tm
+(  also supports switching AI_PROVIDER=openai or Groq via env variables.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 301.4 Tm
+(- Built-in Server Tools:) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 287.2 Tm
+(    get_weather   -> Open-Meteo Geocoding & Forecast API \(free, no key needed\)) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 273.0 Tm
+(    web_search    -> DuckDuckGo Instant Answer + Wikipedia Search API) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 258.8 Tm
+(    calculate     -> Safe recursive-descent math parser \(no eval/injection\)) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 244.60000000000002 Tm
+(- Offline Fallback: Hindi/Hinglish/English intent handler when API key is missing.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 230.4 Tm
+(- Auth Option: MUSE_CLIENT_TOKEN Bearer header protection.) Tj
+ET
+q
+0.960 0.980 0.970 rg
+0.120 0.720 0.520 RG
+1 w
+36 52 523 142 re B
+Q
+BT
+/F2 11.5 Tf
+0.040 0.420 0.280 rg
+1 0 0 1 50 174 Tm
+(3. ANDROID PERMISSIONS & WHY EACH IS USED) Tj
+ET
+BT
+/F1 9.3 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 154.0 Tm
+(- INTERNET / ACCESS_NETWORK_STATE : Connect to your Gemini Backend proxy.) Tj
+ET
+BT
+/F1 9.3 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 139.8 Tm
+(- RECORD_AUDIO / FOREGROUND_SERVICE_MICROPHONE : Voice commands & Hey Muse service.) Tj
+ET
+BT
+/F1 9.3 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 125.6 Tm
+(- POST_NOTIFICATIONS : Persistent privacy indicator when mic listener is active.) Tj
+ET
+BT
+/F1 9.3 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 111.4 Tm
+(- SYSTEM_ALERT_WINDOW : Draggable floating Muse Orb overlay above other apps.) Tj
+ET
+BT
+/F1 9.3 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 97.2 Tm
+(- CAMERA : Hardware flashlight torch control \(CameraManager.setTorchMode\).) Tj
+ET
+BT
+/F1 9.3 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 83.0 Tm
+(- SET_ALARM / READ_CONTACTS : Alarms/timers and contact lookup \(with permission\).) Tj
+ET
+BT
+/F1 9.3 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 68.80000000000001 Tm
+(- REMOVED for safety: SEND_SMS & CALL_PHONE \(uses safe ACTION_DIAL / ACTION_SENDTO\).) Tj
+ET
+BT
+/F1 9 Tf
+0.450 0.500 0.600 rg
+1 0 0 1 36 24 Tm
+(MUSE AI Architecture & Components  |  Page 1 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4567 >>
+stream
+q
+0.050 0.070 0.140 rg
+0 780 595 62 re f
+Q
+q
+0.000 0.850 1.000 rg
+0 776 595 4 re f
+Q
+BT
+/F2 15 Tf
+1.000 1.000 1.000 rg
+1 0 0 1 36 804 Tm
+(MUSE AI  |  INTEGRATIONS, WEB/DESKTOP & SECURITY) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 560 523 198 re B
+Q
+BT
+/F2 11.5 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 738 Tm
+(4. ANDROID AUTOMATION & UNIVERSAL APP ASSISTANT) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 718.0 Tm
+(- DeviceActionExecutor.kt: Launches YouTube, Instagram, WhatsApp, Chrome, Maps, Settings,) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 703.2 Tm
+(  or any installed app; controls media volume, flashlight, play/pause/next/prev, alarms,) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 688.4 Tm
+(  timers, battery percentage, contacts search, dialer calls, and SMS composer.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 673.6 Tm
+(- MuseAccessibilityService.kt: Official Android Accessibility API for reading visible) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 658.8 Tm
+(  screen text, explaining UI, clicking buttons by label, filling forms, and scrolling.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 644.0 Tm
+(- MuseNotificationListener.kt: Summarizes recent notifications on user request only.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 629.2 Tm
+(- Safety Gate: Calls, messages, payments, and deletions trigger PendingConfirmation) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 614.4 Tm
+(  dialog inside MuseViewModel before execution.) Tj
+ET
+q
+0.980 0.990 1.000 rg
+0.820 0.860 0.930 RG
+1 w
+36 360 523 182 re B
+Q
+BT
+/F2 11.5 Tf
+0.060 0.120 0.280 rg
+1 0 0 1 50 522 Tm
+(5. WEB APP & WINDOWS DESKTOP EXE COMPONENTS) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 502.0 Tm
+(- Web App \(web/index.html\): Pure HTML5/CSS3/JS \(zero bundler needed\).) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 487.2 Tm
+(    Uses browser Fetch SSE streaming, Web Speech API \(SpeechRecognition + speechSynthesis\),) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 472.4 Tm
+(    animated glowing Orb, waveform bars, Dark/Light theme, localStorage settings.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 457.6 Tm
+(- Desktop App \(desktop/\): Electron 33 + electron-builder 25 \(NSIS x64 Windows installer\).) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 442.8 Tm
+(    Context-isolated preload bridge, System Tray menu, Always-On-Top pin, and global) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 428.0 Tm
+(    hotkey Ctrl + Shift + Space to summon Muse over any Windows/Mac/Linux app.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 413.2 Tm
+(- CI Workflow: .github/workflows/build-windows-exe.yml auto-builds .exe on GitHub.) Tj
+ET
+q
+0.950 0.970 1.000 rg
+0.480 0.360 1.000 RG
+1 w
+36 178 523 164 re B
+Q
+BT
+/F2 11.5 Tf
+0.240 0.160 0.620 rg
+1 0 0 1 50 322 Tm
+(6. SECURITY ARCHITECTURE \(Zero-Leak Design\)) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 302.0 Tm
+(1. Zero Client Secrets: API keys live ONLY in backend/.env \(chmod 600\) or Cloud Env Vars.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 287.2 Tm
+(2. Encrypted Local Memory: Android Keystore MasterKey \(AES256-GCM\) + allowBackup=false.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 272.4 Tm
+(3. Safe Tooling: Math parser avoids eval\(\); accessibility actions require user trigger.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 257.6 Tm
+(4. Local Key Tool: http://127.0.0.1:8788/ binds strictly to localhost \(never LAN/internet\).) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 242.8 Tm
+(5. Excluded from ZIP: MUSE-AI-Full-Project.zip strictly omits .env and local.properties.) Tj
+ET
+BT
+/F1 9.5 Tf
+0.160 0.200 0.300 rg
+1 0 0 1 50 228.0 Tm
+(6. Production Hardening: Always deploy backend with HTTPS + MUSE_CLIENT_TOKEN.) Tj
+ET
+q
+1.000 0.970 0.940 rg
+0.920 0.560 0.220 RG
+1 w
+36 62 523 98 re B
+Q
+BT
+/F2 11 Tf
+0.620 0.320 0.040 rg
+1 0 0 1 50 140 Tm
+(HONEST STATUS \(What Is Tested vs Next Upgrade\)) Tj
+ET
+BT
+/F1 9.4 Tf
+0.280 0.200 0.120 rg
+1 0 0 1 50 122.0 Tm
+(- VERIFIED LIVE: Gemini API \(gemini-3.5-flash-lite\), Backend tests \(5/5\), Android unit tests) Tj
+ET
+BT
+/F1 9.4 Tf
+0.280 0.200 0.120 rg
+1 0 0 1 50 107.5 Tm
+(  \(2/2\), Debug APK v1.1.0 build & signature, Web Hub & Web App \(200 OK\).) Tj
+ET
+BT
+/F1 9.4 Tf
+0.280 0.200 0.120 rg
+1 0 0 1 50 93.0 Tm
+(- NEXT STEP \(Optional\): Plug in Vosk/Porcupine offline keyword model inside WakeWordEngine.kt.) Tj
+ET
+BT
+/F1 9 Tf
+0.450 0.500 0.600 rg
+1 0 0 1 36 24 Tm
+(MUSE AI Architecture & Components  |  Page 2 of 2) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000000326 00000 n 
+0000000421 00000 n 
+0000000567 00000 n 
+0000006566 00000 n 
+0000006712 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R >>
+startxref
+11331
+%%EOF
