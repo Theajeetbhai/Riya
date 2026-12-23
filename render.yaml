@@ -1,0 +1,21 @@
+# MUSE AI backend — Render free web service blueprint.
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repo.
+# No API key required: without GEMINI_API_KEY the backend runs in
+# Hindi/Hinglish offline-fallback mode. Add the key later in Render
+# Environment settings if full AI answers are wanted (never in code).
+services:
+  - type: web
+    name: muse-ai-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: "true"
+    startCommand: node src/server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false

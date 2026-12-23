@@ -1,6 +1,9 @@
 package com.museai.assistant.data.remote
 
 import com.museai.assistant.data.model.DeviceActionPayload
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 data class OfflineParseResult(
     val spokenReply: String,
@@ -112,6 +115,72 @@ object OfflineIntentParser {
             )
         }
 
+
+        // --- Offline conversation replies (no backend needed) ---
+        fun replyOnly(hi: String, en: String) = OfflineParseResult(
+            spokenReply = if (isHindi) hi else en,
+            action = DeviceActionPayload(actionType = "none")
+        )
+        val lower = text.lowercase()
+        if (Regex("(kya kya kar sakti|kya kar sakti|tum kya|aap kya|what can you do|your features|क्या कर सकती|क्या-क्या)").containsMatchIn(lower)) {
+            return replyOnly(
+                "Main offline me torch, volume, battery check, app kholna aur call confirm kar sakti hun. Backend online ho to sawalon ke jawab, mausam aur search bhi karungi. Boliye, kya karun?",
+                "Offline I can control the torch and volume, check battery, open apps and confirm calls. With the backend online I can also answer questions, weather and search.")
+        }
+        if (Regex("(tum kaun|aap kaun|tumhara naam|your name|who are you|कौन हो|नाम क्या)").containsMatchIn(lower)) {
+            return replyOnly("Main Muse hun, aapki personal AI assistant. Hindi, Hinglish aur English me baat kar sakti hun.",
+                "I am Muse, your personal AI assistant.")
+        }
+        if (Regex("^(hi|hello|hey|namaste|namaskar|नमस्ते|हैलो)\\b").containsMatchIn(lower)) {
+            return replyOnly("Namaste! Kaise ho? Boliye, kya madad karun?", "Hello! How can I help you?")
+        }
+        if (Regex("(kaise ho|kaisi ho|how are you|कैसे हो|कैसी हो)").containsMatchIn(lower)) {
+            return replyOnly("Main theek hun, dhanyavaad! Aap batao, kya kaam hai?", "I am doing well, thank you! How can I help?")
+        }
+        if (Regex("(time|samay|baje|समय|बजे)").containsMatchIn(lower) && Regex("(kitna|kya|what|current)").containsMatchIn(lower)) {
+            val t = SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date())
+            return replyOnly("Abhi samay $t hai.", "The time is $t.")
+        }
+        if (Regex("(date|tarikh|aaj ka din|तारीख|आज का दिन)").containsMatchIn(lower)) {
+            val d = SimpleDateFormat("EEEE, d MMMM yyyy", Locale.getDefault()).format(Date())
+            return replyOnly("Aaj $d hai.", "Today is $d.")
+        }
+        if (Regex("(dhanyavaad|shukriya|thank|धन्यवाद|शुक्रिया)").containsMatchIn(lower)) {
+            return replyOnly("Koi baat nahi, khushi hui madad karke!", "You are welcome!")
+        }
+        if (Regex("^(bye|alvida|goodbye|अलविदा)\\b").containsMatchIn(lower)) {
+            return replyOnly("Alvida! Dhyaan rakhna, phir baat karenge.", "Goodbye! Take care.")
+        }
+        // Simple offline maths: "25 + 17", "kitna hota hai 9 guna 8"
+        val math = Regex("(-?\\d+(?:\\.\\d+)?)\\s*(\\+|-|\\*|x|guna|गुणा|/|bhaag|भाग)\\s*(-?\\d+(?:\\.\\d+)?)", RegexOption.IGNORE_CASE).find(lower)
+        if (math != null) {
+            val a = math.groupValues[1].toDouble(); val b = math.groupValues[3].toDouble()
+            val op = math.groupValues[2]
+            if (!(op in listOf("/", "bhaag", "भाग") && b == 0.0)) {
+                val r = when (op) { "+" -> a + b; "-" -> a - b; "*", "x", "guna", "गुणा" -> a * b; else -> a / b }
+                val rs = if (r % 1.0 == 0.0) r.toLong().toString() else String.format(Locale.US, "%.2f", r)
+                return replyOnly("Jawab hai $rs.", "The answer is $rs.")
+            }
+        }
+        if (Regex("(weather|mausam|मौसम)").containsMatchIn(lower)) {
+            return replyOnly("Mausam ke liye backend/internet chahiye, abhi offline hun. Backend online hote hi bata dungi.",
+                "Weather needs the backend/internet, which is offline right now.")
+        }
+
         return null
+    }
+
+    /** Friendly Hindi/Hinglish reply when backend is unreachable and no command matched. */
+    fun fallbackReply(rawInput: String): String {
+        val text = rawInput.trim()
+        val isHindi = text.any { it in '\u0900'..'\u097F' } ||
+            Regex("\\b(kya|kaise|karo|batao|hai|ho|mera|mujhe|tum|aap)\\b", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        return if (isHindi) {
+            "Abhi backend online nahi hai, isliye is sawal ka pura jawab nahi de pa rahi. " +
+            "Offline me main torch, volume, battery, app kholna, time aur hisaab kar sakti hun — inme se kuch boliye, ya backend online karke phir poochhiye."
+        } else {
+            "The backend is offline right now, so I cannot answer that fully. " +
+            "Offline I can handle torch, volume, battery, opening apps, time and maths."
+        }
     }
 }

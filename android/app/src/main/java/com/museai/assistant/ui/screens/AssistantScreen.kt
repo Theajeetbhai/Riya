@@ -1,5 +1,9 @@
 package com.museai.assistant.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -35,7 +39,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.museai.assistant.ui.components.ActionConfirmationDialog
 import com.museai.assistant.ui.components.ConversationFeed
 import com.museai.assistant.ui.components.MuseOrb
@@ -58,6 +64,23 @@ fun AssistantScreen(
     val confirmation by viewModel.pendingConfirmation.collectAsState()
 
     var textInput by remember { mutableStateOf("") }
+
+    // Mic permission at point of use: tapping orb/mic asks first if needed,
+    // instead of starting a recognizer that silently fails.
+    val context = LocalContext.current
+    val micPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) viewModel.onOrbTapped() else viewModel.onMicPermissionDenied()
+    }
+    fun onMicTapped() {
+        val granted = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.RECORD_AUDIO
+        ) == PackageManager.PERMISSION_GRANTED
+        // When already listening/speaking, tap should stop/interrupt, not ask.
+        if (granted || micListening) viewModel.onOrbTapped()
+        else micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+    }
 
     confirmation?.let { pending ->
         ActionConfirmationDialog(
@@ -126,7 +149,7 @@ fun AssistantScreen(
         MuseOrb(
             state = orbState,
             audioLevel = audioLevel,
-            onTap = { viewModel.onOrbTapped() },
+            onTap = { onMicTapped() },
             modifier = Modifier.padding(vertical = 8.dp)
         )
 
@@ -177,7 +200,7 @@ fun AssistantScreen(
             )
             if (textInput.isBlank()) {
                 IconButton(
-                    onClick = { viewModel.onOrbTapped() },
+                    onClick = { onMicTapped() },
                     modifier = Modifier
                         .size(48.dp)
                         .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(24.dp))

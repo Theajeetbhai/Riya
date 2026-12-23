@@ -27,14 +27,26 @@ class SpeechPipelineManager(
     val rmsLevel: StateFlow<Float> = _rmsLevel.asStateFlow()
 
     private var recognizer: SpeechRecognizer? = null
+    // Language fallback chain for recognizer server/language errors
+    // (e.g. error 11 = speech server disconnected, often the hi-IN pack).
+    private var languageAttempts: List<String?> = emptyList()
+    private var attemptIndex = 0
 
     fun startListening(languageTag: String = "auto") {
         if (!SpeechRecognizer.isRecognitionAvailable(context)) {
-            onErrorMessage("Speech recognition is not available on this device.")
+            onErrorMessage("Is phone par speech recognition available nahi hai. Type karke bhej dijiye.")
             return
         }
+        val first = if (languageTag == "auto") "hi-IN" else languageTag
+        // Try requested language, then English (India), then device default.
+        languageAttempts = listOf(first, "en-IN", null).distinct()
+        attemptIndex = 0
+        startAttempt()
+    }
 
-        stopListening()
+    private fun startAttempt() {
+        stopRecognizerOnly()
+        val locale = languageAttempts.getOrNull(attemptIndex)
         val sr = SpeechRecognizer.createSpeechRecognizer(context)
         recognizer = sr
         sr.setRecognitionListener(object : RecognitionListener {
@@ -59,15 +71,38 @@ class SpeechPipelineManager(
             override fun onError(error: Int) {
                 _isListening.value = false
                 _rmsLevel.value = 0f
+                // Server/language errors (11 = server disconnected,
+                // 12/13 = language unsupported/unavailable, 4/5/8 similar):
+                // silently retry with the next language instead of failing.
+                val retryable = error in intArrayOf(
+                    SpeechRecognizer.ERROR_SERVER_DISCONNECTED,
+                    SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED,
+                    SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE,
+                    SpeechRecognizer.ERROR_SERVER,
+                    SpeechRecognizer.ERROR_CLIENT,
+                    SpeechRecognizer.ERROR_RECOGNIZER_BUSY
+                )
+                if (retryable && attemptIndex < languageAttempts.lastIndex) {
+                    attemptIndex++
+                    startAttempt()
+                    return
+                }
                 val message = when (error) {
-                    SpeechRecognizer.ERROR_AUDIO -> "Microphone audio error."
+                    SpeechRecognizer.ERROR_AUDIO ->
+                        "Mic se awaz nahi aa rahi. Mic permission check karke phir try karo, ya type kar do."
                     SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT ->
-                        "Speech network issue. Check connection or offline speech pack."
-                    SpeechRecognizer.ERROR_NO_MATCH -> "Didn't catch that clearly—please try again."
+                        "Speech ke liye internet nahi mil raha. Connection check karo, ya type karke bhej do."
+                    SpeechRecognizer.ERROR_NO_MATCH ->
+                        "Samajh nahi aaya, phir se bolo ya type kar do."
                     SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
-                        "Microphone permission is required."
-                    SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "No speech detected."
-                    else -> "Speech recognition error ($error)."
+                        "Mic permission chahiye. Settings me Muse AI ko mic allow karo."
+                    SpeechRecognizer.ERROR_SPEECH_TIMEOUT ->
+                        "Kuch suna nahi. Mic dabakar phir bolo."
+                    SpeechRecognizer.ERROR_SERVER_DISCONNECTED,
+                    SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED,
+                    SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
+                        "Voice pehchan abhi kaam nahi kar rahi (language/server dikkat). Thodi der baad try karo, abhi type karke bhej do."
+                    else -> "Voice me dikkat aayi, phir try karo ya type kar do."
                 }
                 onErrorMessage(message)
             }
@@ -81,7 +116,7 @@ class SpeechPipelineManager(
                 if (!text.isNullOrEmpty()) {
                     onFinalText(text)
                 } else {
-                    onErrorMessage("Didn't catch that clearly—please try again.")
+                    onErrorMessage("Samajh nahi aaya, phir se bolo ya type kar do.")
                 }
             }
 
@@ -97,25 +132,37 @@ class SpeechPipelineManager(
             override fun onEvent(eventType: Int, params: Bundle?) {}
         })
 
-        val locale = if (languageTag == "auto") "hi-IN" else languageTag
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE, locale)
-            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, locale)
+            if (locale != null) {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, locale)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, locale)
+            }
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            // Give the user time to start/finish speaking before timing out.
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 3000)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1800)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2500)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
         }
-        sr.startListening(intent)
+        runCatching { sr.startListening(intent) }
+            .onFailure {
+                if (attemptIndex < languageAttempts.lastIndex) {
+                    attemptIndex++
+                    startAttempt()
+                } else {
+                    onErrorMessage("Voice shuru nahi ho paayi, type karke bhej do.")
+                }
+            }
+    }
+
+    private fun stopRecognizerOnly() {
+        stopRecognizerOnly()
     }
 
     fun stopListening() {
         _isListening.value = false
         _rmsLevel.value = 0f
-        runCatching {
-            recognizer?.stopListening()
-            recognizer?.cancel()
-            recognizer?.destroy()
-        }
-        recognizer = null
+        stopRecognizerOnly()
     }
 }

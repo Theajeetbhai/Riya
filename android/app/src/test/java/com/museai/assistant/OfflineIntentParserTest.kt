@@ -16,6 +16,28 @@ class OfflineIntentParserTest {
     }
 
     @Test
+    fun answersCapabilitiesOfflineInHinglish() {
+        val result = OfflineIntentParser.parse("tum kya kya kar sakti ho")
+        assertNotNull(result)
+        assertEquals("none", result?.action?.actionType)
+        assertTrue(result?.spokenReply?.contains("offline", ignoreCase = true) == true)
+    }
+
+    @Test
+    fun answersSimpleMathsOffline() {
+        val result = OfflineIntentParser.parse("25 + 17 kitna hota hai")
+        assertNotNull(result)
+        assertTrue(result?.spokenReply?.contains("42") == true)
+    }
+
+    @Test
+    fun fallbackReplyIsFriendlyHinglish() {
+        val reply = OfflineIntentParser.fallbackReply("mujhe kuch batao")
+        assertTrue(reply.contains("backend", ignoreCase = true))
+        assertTrue(!reply.contains("127.0.0.1"))
+    }
+
+    @Test
     fun parsesCallWithConfirmationRequired() {
         val result = OfflineIntentParser.parse("Call Rahul")
         assertNotNull(result)

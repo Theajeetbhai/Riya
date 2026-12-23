@@ -1,6 +1,9 @@
 package com.museai.assistant.ui.viewmodel
 
+import android.Manifest
 import android.app.Application
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.museai.assistant.MuseApplication
@@ -63,11 +66,13 @@ class MuseViewModel(application: Application) : AndroidViewModel(application) {
         onPartialText = { _partialTranscript.value = it },
         onFinalText = { finalText ->
             _partialTranscript.value = ""
+            resumeWakeWordIfEnabled()
             sendMessage(finalText)
         },
         onErrorMessage = { err ->
             _partialTranscript.value = ""
             _orbState.value = AssistantOrbState.IDLE
+            resumeWakeWordIfEnabled()
             appendAssistantNote(err)
         }
     )
@@ -109,8 +114,30 @@ class MuseViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun onMicPermissionDenied() {
+        _orbState.value = AssistantOrbState.IDLE
+        appendAssistantNote(
+            "Mic permission nahi mili, isliye sun nahi pa rahi. " +
+            "Phone Settings > Apps > Muse AI > Permissions me Microphone Allow karo, phir mic dabao. Tab tak type karke bhej sakte ho."
+        )
+    }
+
+    private fun resumeWakeWordIfEnabled() {
+        if (_settings.value.wakeWordEnabled) HeyMuseForegroundService.start(app)
+    }
+
     fun startVoiceInput() {
+        val granted = ContextCompat.checkSelfPermission(
+            app, Manifest.permission.RECORD_AUDIO
+        ) == PackageManager.PERMISSION_GRANTED
+        if (!granted) {
+            onMicPermissionDenied()
+            return
+        }
         ttsManager.stop()
+        // Wake-word service holds the mic with AudioRecord; pause it so the
+        // speech recognizer can actually hear, resume after result/error.
+        HeyMuseForegroundService.stop(app)
         _partialTranscript.value = ""
         _orbState.value = AssistantOrbState.LISTENING
         speechManager.startListening(_settings.value.preferredLanguage)
@@ -184,22 +211,21 @@ class MuseViewModel(application: Application) : AndroidViewModel(application) {
                     }
 
                     is StreamEvent.Failure -> {
-                        // Graceful offline fallback for device commands
+                        // Backend unreachable: answer offline in Hindi/Hinglish
+                        // instead of showing a raw connection error.
                         val offline = OfflineIntentParser.parse(text)
-                        if (offline != null) {
-                            val badge = handleIncomingAction(offline.action)
-                            updateMessage(assistantId, offline.spokenReply, "Offline · $badge")
-                            _orbState.value = AssistantOrbState.IDLE
-                            ttsManager.speak(
-                                offline.spokenReply,
-                                pitch = currentSettings.voicePitch,
-                                rate = currentSettings.voiceRate
-                            )
-                        } else {
-                            val msg = "Offline / Backend unreachable (${event.message}). Basic phone commands still work!"
-                            updateMessage(assistantId, msg, "Offline")
-                            _orbState.value = AssistantOrbState.ERROR
-                        }
+                        val reply = offline?.spokenReply ?: OfflineIntentParser.fallbackReply(text)
+                        val badge = if (offline != null && offline.action.actionType != "none") {
+                            "Offline · ${handleIncomingAction(offline.action)}"
+                        } else "Offline"
+                        updateMessage(assistantId, reply, badge)
+                        memoryStore.saveHistory(_messages.value)
+                        _orbState.value = AssistantOrbState.IDLE
+                        ttsManager.speak(
+                            reply,
+                            pitch = currentSettings.voicePitch,
+                            rate = currentSettings.voiceRate
+                        )
                     }
                 }
             }
