@@ -157,7 +157,15 @@ class SpeechPipelineManager(
     }
 
     private fun stopRecognizerOnly() {
-        stopRecognizerOnly()
+        // Cancel + destroy the previous recognizer so a new attempt can
+        // start cleanly. (Previously this called itself recursively,
+        // causing a StackOverflowError crash on every mic tap.)
+        val old = recognizer
+        recognizer = null
+        if (old != null) {
+            runCatching { old.cancel() }
+            runCatching { old.destroy() }
+        }
     }
 
     fun stopListening() {

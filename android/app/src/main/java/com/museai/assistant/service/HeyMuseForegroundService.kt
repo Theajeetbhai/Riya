@@ -44,7 +44,24 @@ class HeyMuseForegroundService : Service() {
         }
 
         val notification = buildNotification()
-        startForeground(NOTIFICATION_ID, notification)
+        // Android 14+ (targetSdk 35): microphone foreground service must
+        // declare its type in the startForeground call, otherwise the
+        // system throws MissingForegroundServiceTypeException and the
+        // app closes. Guard so a failure never crashes the app.
+        runCatching {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+        }.onFailure {
+            stopSelf()
+            return START_NOT_STICKY
+        }
 
         val settings = (application as MuseApplication).memoryStore.loadSettings()
         wakeWordEngine.start(serviceScope, settings.wakeSensitivity)
@@ -89,15 +106,22 @@ class HeyMuseForegroundService : Service() {
         const val EXTRA_WAKE_TRIGGERED = "extra_wake_triggered"
 
         fun start(context: Context) {
-            val intent = Intent(context, HeyMuseForegroundService::class.java)
-            context.startForegroundService(intent)
+            // Never crash the caller (mic flow resumes wake word from a
+            // speech callback, possibly while backgrounded, where
+            // startForegroundService can throw on Android 12+).
+            runCatching {
+                val intent = Intent(context, HeyMuseForegroundService::class.java)
+                context.startForegroundService(intent)
+            }
         }
 
         fun stop(context: Context) {
-            val intent = Intent(context, HeyMuseForegroundService::class.java).apply {
-                action = ACTION_STOP
+            runCatching {
+                val intent = Intent(context, HeyMuseForegroundService::class.java).apply {
+                    action = ACTION_STOP
+                }
+                context.startService(intent)
             }
-            context.startService(intent)
         }
     }
 }

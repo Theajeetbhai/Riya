@@ -50,15 +50,24 @@ class MuseTtsManager(context: Context) {
         interrupt: Boolean = true
     ) {
         if (!isReady || text.isBlank()) return
-        val hasDevanagari = text.any { it in '\u0900'..'\u097F' }
+        // Strip markdown so TTS does not read symbols aloud.
+        val cleanText = text
+            .replace(Regex("[*_#`>]"), "")
+            .replace(Regex("\\s+"), " ")
+            .trim()
+        if (cleanText.isBlank()) return
+        val hasDevanagari = cleanText.any { it in '\u0900'..'\u097F' }
+        // Roman Hinglish reads most naturally with an Indian (en-IN)
+        // voice; Devanagari uses Hindi (hi-IN). Both are Indian voices.
         val locale = if (hasDevanagari) Locale("hi", "IN") else Locale("en", "IN")
         selectBestVoice(locale)
 
         tts?.setPitch(pitch.coerceIn(0.6f, 1.5f))
-        tts?.setSpeechRate(rate.coerceIn(0.6f, 1.5f))
+        // Slightly slower than default for natural Indian Hinglish flow.
+        tts?.setSpeechRate((rate * 0.95f).coerceIn(0.6f, 1.5f))
 
         val queueMode = if (interrupt) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
-        tts?.speak(text, queueMode, null, UUID.randomUUID().toString())
+        tts?.speak(cleanText, queueMode, null, UUID.randomUUID().toString())
     }
 
     /**
